@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Секретный сюрприз ✨</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=uOelZ5Z2RsfUP3RAZlxCt3NY_4oAzENbSNvLMLLe6f8BpFWOJY6oxoNjq_-vT_bQIFbtkQ9gsFrfo8XQFMoLW09MtmIJr5fwogFg2Jc7bYTJaO4nzgkq4E7fzO7SdQBI8x6AHyrYnJE3aNiz92znagG79O7CyT1yHPpgpTKf03fC8mNmjX2qZMqak3YDGLNjD7MtJk6IElxn9q1NhAYw-xNKjt94485wKiIhKDQBLVj7sHLXQdAvZhoehwfeLZQcgaSdli1Ow9ARzWh6Qljz4iyB0NghKNftczOuygHhEof9Ota7WGhB8a8QWy0i765T" charset="UTF-8"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 50%, #ffd6e0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            color: #4a2c36;
+            overflow-x: hidden;
+        }
+
+        .lock-screen, .main-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            padding: 30px 22px;
+            border-radius: 28px;
+            box-shadow: 0 18px 40px rgba(214, 51, 108, 0.16);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .gift-emoji {
+            font-size: 58px;
+            display: inline-block;
+            animation: bounce 1.8s infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+        h1 { font-size: 23px; font-weight: 900; margin-bottom: 10px; color: #d6336c; }
+        p { font-size: 15px; line-height: 1.5; color: #5c3a44; }
+
+        .riddle-box {
+            margin: 16px 0;
+            background: #fff6f8;
+            border: 1.5px dashed #ff8fa3;
+            border-radius: 18px;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #4a2c36;
+        }
+        .riddle-box strong {
+            color: #d6336c;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        .riddle-formula {
+            margin-top: 8px;
+            font-weight: 800;
+            color: #b52b5b;
+            font-size: 13.5px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ffd6e0;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            color: #4a2c36;
+            background: #ffffff;
+            outline: none;
+            text-align: center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .code-input:focus {
+            border-color: #ff4d79;
+            box-shadow: 0 0 0 4px rgba(255, 77, 121, 0.14);
+        }
+
+        .error-msg {
+            color: #e03131;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        .btn {
+            margin-top: 16px;
+            background: linear-gradient(135deg, #ff4d79 0%, #ff7597 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+            transition: transform 0.15s;
+            font-family: inherit;
+            width: 100%;
+        }
+        .btn:active { transform: scale(0.96); }
+
+        .main-card { display: none; animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .badge {
+            display: inline-block;
+            background: #ffe3ec;
+            color: #d6336c;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 18px 0;
+        }
+        .timer-box {
+            background: #fff5f7;
+            border: 1px solid #ffd6e0;
+            border-radius: 16px;
+            padding: 10px 4px;
+        }
+        .timer-num {
+            display: block;
+            font-size: 20px;
+            font-weight: 900;
+            color: #d6336c;
+        }
+        .timer-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9e6b7b;
+            text-transform: uppercase;
+        }
+
+        .message-box {
+            margin: 16px 0;
+            text-align: left;
+            background: #fff8fa;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid #ffd6e0;
+        }
+        .message-box p { margin-bottom: 8px; font-size: 15px; }
+        .message-box p:last-child { margin-bottom: 0; }
+
+        .scratch-title { font-size: 13.5px; font-weight: 800; color: #a64d6b; margin-bottom: 8px; }
+        .scratch-container {
+            position: relative;
+            width: 100%;
+            height: 112px;
+            border-radius: 18px;
+            overflow: hidden;
+            user-select: none;
+        }
+        .scratch-secret {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fff0f5, #ffe5ec);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            border: 2px dashed #ff7597;
+            border-radius: 18px;
+        }
+        .scratch-secret strong { color: #d6336c; font-size: 15px; margin-bottom: 4px; }
+        .scratch-secret span { font-size: 12.5px; color: #6e4552; line-height: 1.35; }
+        #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
+
+        .heart {
+            position: fixed;
+            font-size: 22px;
+            pointer-events: none;
+            animation: floatUp 2.5s ease-out forwards;
+            z-index: 999;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.4) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lock-screen" id="lockScreen">
+        <div class="gift-emoji">🥚🔐</div>
+        <h1>Секрет внутри Киндера!</h1>
+        <p>Чтобы открыть сюрприз, докажи, что это точно ты 😉</p>
+
+        <div class="riddle-box">
+            <strong>Напиши кодовое слово в таком виде:</strong>
+            <div class="riddle-formula">
+                Твоё второе имя + Сколько лет Сане (на момент 2026 года) + Как ты меня называешь + Наш любимый транспорт
+            </div>
+        </div>
+
+        <input
+            type="text"
+            id="secretInput"
+            class="code-input"
+            placeholder="Введи ответ без плюсов и пробелов..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            onkeydown="if(event.key==='Enter') unlockCard()"
+        >
+        <div class="error-msg" id="errorMsg"></div>
+        <button class="btn" id="unlockBtn" onclick="unlockCard()">Открыть сюрприз ❤️</button>
+    </div>
+
+    <div class="main-card" id="mainCard"></div>
+
+    <script>
+        const ENCRYPTED_DATA = {
+            salt: "PHOe5gRFDzKcNzlm0rX+Bw==",
+            iv: "Hu1aQr2SUnPTuQRm",
+            ciphertext: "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"
+        };
+
+        function b64ToBytes(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes;
+        }
+
+        async function unlockCard() {
+            const inputEl = document.getElementById('secretInput');
+            const errEl = document.getElementById('errorMsg');
+            const lockEl = document.getElementById('lockScreen');
+            const btnEl = document.getElementById('unlockBtn');
+
+            const raw = inputEl.value.trim().toLowerCase().replace(/\s+/g, '');
+            if (!raw) {
+                errEl.innerText = "Сначала введи кодовое слово 🙂";
+                lockEl.classList.remove('shake');
+                void lockEl.offsetWidth;
+                lockEl.classList.add('shake');
+                return;
+            }
+
+            btnEl.disabled = true;
+            btnEl.innerText = "Проверяем...";
+            errEl.innerText = "";
+
+            try {
+                const enc = new TextEncoder();
+                const keyMaterial = await window.crypto.subtle.importKey(
+                    "raw",
+                    enc.encode(raw),
+                    "PBKDF2",
+                    false,
+                    ["deriveKey"]
+                );
+
+                const aesKey = await window.crypto.subtle.deriveKey(
+                    {
+                        name: "PBKDF2",
+                        salt: b64ToBytes(ENCRYPTED_DATA.salt),
+                        iterations: 100000,
+                        hash: "SHA-256"
+                    },
+                    keyMaterial,
+                    { name: "AES-GCM", length: 256 },
+                    false,
+                    ["decrypt"]
+                );
+
+                const decryptedBuffer = await window.crypto.subtle.decrypt(
+                    {
+                        name: "AES-GCM",
+                        iv: b64ToBytes(ENCRYPTED_DATA.iv)
+                    },
+                    aesKey,
+                    b64ToBytes(ENCRYPTED_DATA.ciphertext)
+                );
+
+                const decoded = JSON.parse(new TextDecoder().decode(decryptedBuffer));
+                renderPostcard(decoded);
+            } catch (e) {
+                btnEl.disabled = false;
+                btnEl.innerText = "Открыть сюрприз ❤️";
+                errEl.innerText = "Не сошлось! Проверь порядок слов и попробуй ещё раз 🙈";
+                if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+                lockEl.classList.remove('shake');
+                void lockEl.offsetWidth;
+                lockEl.classList.add('shake');
+            }
+        }
+
+        function renderPostcard(data) {
+            const lockEl = document.getElementById('lockScreen');
+            const mainEl = document.getElementById('mainCard');
+
+            mainEl.innerHTML = data.cardHtml;
+            lockEl.style.display = 'none';
+            mainEl.style.display = 'block';
+
+            const START_DATE = new Date(data.startDate);
+            const COUPONS = data.coupons;
+
+            function getOrdinalMonth(n) {
+                const ordinals = {
+                    1: "ПЕРВЫЙ", 2: "ВТОРОЙ", 3: "ТРЕТИЙ", 4: "ЧЕТВЁРТЫЙ",
+                    5: "ПЯТЫЙ", 6: "ШЕСТОЙ", 7: "СЕДЬМОЙ", 8: "ВОСЬМОЙ",
+                    9: "ДЕВЯТЫЙ", 10: "ДЕСЯТЫЙ", 11: "ОДИННАДЦАТЫЙ", 12: "ДВЕНАДЦАТЫЙ"
+                };
+                if (ordinals[n]) return `✨ НАШ ${ordinals[n]} МЕСЯЦ ✨`;
+                if (n % 12 === 0) {
+                    const years = n / 12;
+                    return `✨ УЖЕ ${years} ${years === 1 ? 'ГОД' : years < 5 ? 'ГОДА' : 'ЛЕТ'} ВМЕСТЕ ✨`;
+                }
+                return `✨ НАШ ${n}-Й МЕСЯЦ ВМЕСТЕ ✨`;
+            }
+
+            function updateMonthBadge() {
+                const now = new Date();
+                const mskNow = new Date(now.getTime() + 3 * 3600 * 1000);
+                const mskStart = new Date(START_DATE.getTime() + 3 * 3600 * 1000);
+
+                let monthsDiff = (mskNow.getUTCFullYear() - mskStart.getUTCFullYear()) * 12
+                               + (mskNow.getUTCMonth() - mskStart.getUTCMonth());
+                if (mskNow.getUTCDate() < 15) monthsDiff -= 1;
+
+                const displayMonth = Math.max(1, monthsDiff);
+                const badgeEl = document.getElementById('monthBadge');
+                if (badgeEl) badgeEl.innerText = getOrdinalMonth(displayMonth);
+            }
+
+            function updateTimer() {
+                const now = new Date();
+                const diff = Math.max(0, now - START_DATE);
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                document.getElementById('mins').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+                document.getElementById('secs').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+                updateMonthBadge();
+            }
+
+            function pickRandomCoupon() {
+                let lastIdx = -1;
+                try { lastIdx = parseInt(localStorage.getItem('lastCouponIdx'), 10); } catch (e) {}
+                let idx = Math.floor(Math.random() * COUPONS.length);
+                if (COUPONS.length > 1 && idx === lastIdx) idx = (idx + 1) % COUPONS.length;
+                try { localStorage.setItem('lastCouponIdx', String(idx)); } catch (e) {}
+
+                document.getElementById('couponTitle').innerText = COUPONS[idx].title;
+                document.getElementById('couponDesc').innerText = COUPONS[idx].desc;
+            }
+
+            setInterval(updateTimer, 1000);
+            updateTimer();
+            pickRandomCoupon();
+            spawnHearts(25);
+            initScratchCard();
+        }
+
+        function spawnHearts(count) {
+            if (navigator.vibrate) navigator.vibrate(50);
+            const emojis = ['❤️', '💖', '✨', '🥰', '🌸'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 90 + 5 + 'vw';
+                    heart.style.bottom = '-20px';
+                    heart.style.animationDuration = (Math.random() * 1.5 + 1.8) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 60);
+            }
+        }
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratchCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#ff85a1');
+            grad.addColorStop(1, '#fbb1bd');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Nunito, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✨ Сотри меня ✨', canvas.width / 2, canvas.height / 2);
+
+            let isDrawing = false;
+            function scratch(e) {
+                if (!isDrawing) return;
+                const bounds = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(clientX - bounds.left, clientY - bounds.top, 22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.addEventListener('mousedown', () => isDrawing = true);
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+            canvas.addEventListener('touchend', () => isDrawing = false);
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); });
+        }
+    </script>
+</body>
+</html>
